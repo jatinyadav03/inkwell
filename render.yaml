@@ -1,0 +1,34 @@
+# Render Blueprint: one click creates the web service, Postgres and Redis (Key Value).
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: inkwell
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        sync: false # set to your app URL, e.g. https://inkwell.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: inkwell-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: inkwell-redis
+          property: connectionString
+  - type: keyvalue
+    name: inkwell-redis
+    plan: free
+    ipAllowList: [] # only reachable from your Render services
+
+databases:
+  - name: inkwell-db
+    plan: free
+    databaseName: inkwell
+    user: inkwell
