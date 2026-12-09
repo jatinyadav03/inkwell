@@ -5,6 +5,9 @@ once, see each other's cursors, keep working offline, and restore earlier versio
 The server scales horizontally: clients editing the same document can be connected to
 different server instances and still see each other's edits within milliseconds.
 
+**Live demo:** https://inkwell-08la.onrender.com
+(free hosting: the first visit after a quiet spell can take up to a minute while the server wakes up)
+
 **Stack:** TypeScript · React · Node.js · WebSockets · Yjs (CRDT) · PostgreSQL · Redis · Docker
 
 ## Features
